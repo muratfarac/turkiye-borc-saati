@@ -68,7 +68,7 @@ button,select{font:inherit;color:inherit}
 @media(max-width:980px){.tax{grid-template-columns:1fr 1fr}.tax>div:first-child{grid-column:1/-1}.tax h2{font-size:clamp(25px,4.2vw,34px)}}
 @media(max-width:560px){.tax{grid-template-columns:1fr}}
 </style>
-<section class="w tax"><div><h2 id="th"></h2><p id="tp"></p></div><div id="note" role="img"><div class="cut"><strong id="n1"></strong><span>faiz</span></div><div class="rest"><strong id="n2"></strong><span>kalan vergi</span></div></div><div class="flow" id="flow"></div></section>
+<div class="iki"><section class="w tax"><div><h2 id="th"></h2><p id="tp"></p></div><div id="note" role="img"><div class="cut"><strong id="n1"></strong><span>faiz</span></div><div class="rest"><strong id="n2"></strong><span>kalan vergi</span></div></div><div class="flow" id="flow"></div></section>
 
 <style>
 .while{background:var(--teal);color:#04211f;padding-block:clamp(40px,6vw,80px) 0;overflow:hidden}
@@ -84,7 +84,7 @@ button,select{font:inherit;color:inherit}
 @media(max-width:760px){.while .w{grid-template-columns:1fr}.while .tx{padding-bottom:0}}
 </style>
 <section class="while"><div class="w"><div class="tx"><h2>Bu sayfa açıkken ne oldu?</h2><div class="n" id="clk">0:00</div><p>Sayfayı açtığından beri geçen sürede biriken tutarlar. Son verilerin ortalama hızıyla hesaplanır.</p></div>
-<div class="rc"><h3>Türkiye borç saati</h3><p id="rd"></p><ul id="rl"></ul><div class="bc" aria-hidden="true"></div></div></div></section>
+<div class="rc"><h3>Türkiye borç saati</h3><p id="rd"></p><ul id="rl"></ul><div class="bc" aria-hidden="true"></div></div></div></section></div>
 
 <style>
 .all{background:var(--soft);padding-block:clamp(28px,3.4vw,48px) clamp(24px,3vw,40px)}
@@ -124,6 +124,25 @@ dl{margin:0 0 18px;font-size:15px;display:grid;grid-template-columns:auto minmax
 dt{color:var(--mut)}dd{margin:0;overflow-wrap:anywhere}dd a{color:inherit}
 #dc{min-height:44px;padding:0 20px;border:0;border-radius:6px;background:var(--red);color:#fff;font-weight:600;cursor:pointer}
 footer{padding-block:20px 48px;color:var(--mut);font-size:15px}footer p{max-width:85ch}footer a{color:inherit}
+</style>
+<style>
+@media(min-width:981px){
+.hero{padding-block:20px 22px}.lab{margin:10px 0 6px}#odo{--h:clamp(70px,7.2vw,92px)}.t{max-width:none}.ctx{margin-top:8px}
+.map{grid-template-columns:minmax(0,1fr) minmax(0,400px);margin-top:12px}#tr{height:clamp(300px,25vw,350px);filter:drop-shadow(0 7px 0 #5e0614)}
+.side select{margin-bottom:12px;min-height:42px}.side .two{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}.side .wide{grid-column:1/-1}.side .wide b{font-size:28px}
+#oz .w{padding-block:14px 16px;gap:12px clamp(14px,2vw,30px)}
+.iki{--k:max(3vw,calc(50vw - 620px + 3vw));display:grid;grid-template-columns:1fr 1fr}
+.iki .tax{max-width:none;width:100%;margin:0;padding:18px 28px 18px var(--k);grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:12px 24px;align-content:center}
+.iki .tax>div:first-child{grid-column:auto}
+.iki .tax h2,.iki .while h2{font-size:21px;line-height:1.15}.iki .tax p{font-size:14px;line-height:1.35;margin-top:6px}
+#note{height:96px}#note strong{font-size:30px}.cut strong{font-size:22px!important}#note span{font-size:13px}.rest{padding-left:22px}.rest::after{width:66px;font-size:24px}
+.iki .flow{grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.iki .flow span{flex-direction:column;gap:0;font-size:14px;line-height:1.3}.iki .flow i{height:8px;margin-top:4px}
+.iki .while{padding:0;display:grid}.iki .while .w{max-width:none;width:100%;margin:0;padding:18px var(--k) 18px 28px;grid-template-columns:minmax(0,.62fr) minmax(0,1fr);gap:22px;align-items:center}
+.iki .while .tx{padding:0}.iki .while .tx p{font-size:14px;line-height:1.35;margin:4px 0 0}#clk{font-size:52px}
+.iki .rc{padding:20px 18px 14px}.iki .rc h3,.iki .rc>p,.iki .bc{display:none}.iki .rc ul{border:0}.iki .rc li{padding:3px 0;font-size:14.5px}.iki .rc li b{font-size:15.5px}
+.iki .rc li+li{border-top:1px dashed #ccc}
+}
+@media(min-width:981px) and (max-width:1180px){.iki{grid-template-columns:1fr}.iki .tax,.iki .while .w{padding-inline:3vw}}
 </style>
 <section class="all"><div class="w"><div class="hd"><h2>Tüm göstergeler</h2><p><i class="lg">123</i> Canlı akıyor <span id="le"><i class="lg e">123</i> Eski veriden tahmin</span> <i class="lg s">123</i> Son açıklanan değer. Kaynak için kutuya bas.</p></div><div id="gr"></div><p class="yi"><span id="yy"></span> Oklar geçen yılın aynı dönemine göre değişimi gösterir, oranlarda yüzde puandır.</p></div></section>
 <dialog id="dg" aria-labelledby="dn"><h3 id="dn"></h3><div id="dv" class="n"></div><dl id="dl"></dl><button id="dc">Kapat</button></dialog>
