@@ -52,7 +52,7 @@ button,select{font:inherit;color:inherit}
 <div id="odo" class="n" role="img" aria-label="Borç sayacı"></div>
 <p class="ctx" id="cx"></p>
 <div class="map"><svg id="tr" viewBox="80 0 1050 585" aria-label="Türkiye haritası, il seçmek için bas"></svg>
-<div class="side"><div class="kb"><span>Kişi başına düşen borç</span><b id="kb"></b><span>Borç 86 milyon kişiye eşit bölünürse</span></div><label for="il">İlini seç</label><select id="il"></select>
+<div class="side"><div class="kb"><span>Kişi başına düşen borç</span><b id="kb"> <i id="kk"></i> TL</b><span>Borç 86 milyon kişiye eşit bölünürse</span></div><label for="il">İlini seç</label><select id="il"></select>
 <div class="two"><p class="wide">Nüfusa göre borçtan düşen pay<b class="n" id="ip"></b></p><p>Saniyede eklenen<b class="n" id="is"></b></p><p>Nüfus<b class="n" id="in"></b></p></div>
 <small>İlin kendi borcu değildir. Toplam borcun nüfusa bölünmüş payıdır.</small></div></div>
 </div></header>
@@ -193,7 +193,7 @@ footer{padding-block:12px 20px;font-size:13.5px}footer.w{max-width:1936px;paddin
 #gr .tl .tar{color:#75626a;font-weight:500}
 </style>
 <style>
-.kb{background:#1b0508;border-radius:8px;padding:9px 12px 10px;margin-bottom:12px}.kb span{display:block;font-size:14px;line-height:1.3}.kb b{display:block;font-size:30px;line-height:1.2;white-space:nowrap}.kb span:last-child{font-size:13px;color:#f3d5d9}
+.kb{background:#1b0508;border-radius:8px;padding:9px 12px 10px;margin-bottom:12px}.kb span{display:block;font-size:14px;line-height:1.3}.kb b{display:block;font-size:30px;line-height:1.2;white-space:nowrap}.kb b{font-variant-numeric:tabular-nums}.kb i{font-style:normal;font-size:.68em}.kb span:last-child{font-size:13px;color:#f3d5d9}
 @media(min-width:1260px){.kb{margin-bottom:9px;padding:7px 12px 8px}.kb b{font-size:27px}}
 </style>
 <section class="all"><div class="w"><div class="hd"><h2>Tüm göstergeler</h2><p><i class="nk"></i> Canlı akıyor <span id="le"><i class="lg e">123</i> Eski veriden tahmin</span> <span class="nn">Noktasız: son açıklanan değer.</span> Kaynak için kutuya bas.</p></div><div id="gr"></div><p class="yi"><span id="yy"></span> Oklar geçen yılın aynı dönemine göre değişimi gösterir, oranlarda yüzde puandır. Gri tarih, karşılaştırması olmayan göstergede son verinin dönemidir.</p></div></section>
@@ -285,9 +285,10 @@ $('ud').textContent=per(F.guncelleme);
 const yaz=t=>{const y=D.filter(r=>r.a).reduce((a,r)=>Math.max(a,r.end),0);$('yy').textContent=t<y?'* Yılbaşından bugüne toplam.':'* '+(new Date(y-1e3).getFullYear())+' yılı toplamı. Yeni yılın ilk verisi açıklanınca sıfırdan başlar.'};yaz(t0);setInterval(()=>yaz(Date.now()),6e4);
 $('le').hidden=!document.querySelector('.tl .e');
 const KB=D.find(r=>r.n==='Kişi başı merkezi yönetim borcu');
-const slow=()=>{const t=Date.now(),s=(t-t0)/1000;$('kb').textContent=nf(val(KB,t),2)+' TL';if(sel)$('ip').textContent=nf(val(B,t)*sel[1]/P)+' TL';
+const kisi=t=>{const[a,b]=nf(val(B,t)*KB.v/B.v,5).split(',');$('kb').firstChild.data=a;$('kk').textContent=','+b};
+const slow=()=>{const t=Date.now(),s=(t-t0)/1000;if(sel)$('ip').textContent=nf(val(B,t)*sel[1]/P)+' TL';
  $('clk').textContent=Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');for(const[r,b]of rl)b.textContent=nf(Math.max(0,r.s*s))+' '+r.u;for(const[r,b]of live)b.textContent=kut(r);if(open)$('dv').textContent=now(open)};
 let ilk='İstanbul';try{ilk=localStorage.getItem('il')||ilk}catch{}
 pick(Math.max(0,M.findIndex(x=>x[0]===ilk)));slow();spin(Date.now());setInterval(()=>{if(!document.hidden)slow()},calm?1000:100);
-if(calm)setInterval(()=>spin(Date.now()),1000);else{const f=()=>{spin(Date.now());requestAnimationFrame(f)};f()}
+if(calm)setInterval(()=>{const t=Date.now();spin(t);kisi(t)},1000);else{const f=()=>{const t=Date.now();spin(t);kisi(t);requestAnimationFrame(f)};f()}
 }</script></body></html>
