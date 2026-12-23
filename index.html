@@ -145,7 +145,7 @@ const B=by('Merkezi yönetim brüt borç stoku'),P=M.reduce((a,x)=>a+x[1],0);
 const N=String(Math.floor(val(B,t0))).length,reel=[];
 for(let k=N-1;k>=0;k--){const t=el('span',null,'t'),i=el('i');for(let d=0;d<=10;d++)i.append(el('b',d%10));t.append(i);$('odo').append(t);reel.push([k,i]);if(k&&k%3===0)$('odo').append(el('em','.'))}
 $('odo').append(el('u','TL'));
-const spin=t=>{const x=val(B,t);for(const[k,i]of reel){const q=x/10**k,f=q%10;let p=Math.floor(f);if(!calm){const r=k?Math.max(0,((x%10**k)/10**k-.9)*10):f-p;p+=k&&B.s/10**k<3?r*r*(3-2*r):f-p}i.style.transform='translateY('+(-p/11*100)+'%)'}};
+const spin=t=>{const x=val(B,t);for(const[k,i]of reel){const q=x/10**k,f=q%10;let p=Math.floor(f);if(!calm){const r=k?Math.max(0,1-(10**k-x%10**k)/Math.min(10**k,B.s)*2):f-p;p+=k&&B.s/10**k<3?r*r*(3-2*r):f-p}i.style.transform='translateY('+(-p/11*100)+'%)'}};
 $('ps').textContent='Saniyede '+nf(B.s)+' TL artıyor. Son resmi borç verisi: '+B.p;
 const ok=c=>c>0?'▲':c<0?'▼':'=',pct=c=>'%'+nf(Math.abs(c)*100,1);
 const deg=r=>r.c==null?'':r.cb==='p'?(Math.abs(r.c)<.05?'= değişmedi':ok(r.c)+' '+nf(Math.abs(r.c),1)+' puan'):Math.abs(r.c)<.0005?'= değişmedi':ok(r.c)+' '+pct(r.c)+(r.cb==='b'?' (yılbaşı)':'');
